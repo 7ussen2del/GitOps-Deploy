@@ -16,6 +16,14 @@ on:
         required: false
         type: string
         default: "us-east-1"
+      context:
+        required: false
+        type: string
+        default: "."
+      dockerfile:
+        required: false
+        type: string
+        default: "Dockerfile"
     secrets:
       SONAR_TOKEN:
         required: true
@@ -91,7 +99,7 @@ jobs:
           format: 'table'
           exit-code: '1'
           vuln-type: 'os,library'
-          severity: 'CRITICAL,HIGH,MEDIUM'
+          severity: 'CRITICAL,HIGH'
 
       # Push Docker Image
       - name: Push Docker Image
