@@ -8,11 +8,12 @@ metadata:
     alb.ingress.kubernetes.io/target-type: ip
     alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS": 443}]'
     alb.ingress.kubernetes.io/ssl-redirect: '443'
-    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:us-east-1:376432388940:certificate/YOUR_CERT_ID
+    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:us-east-1:376432388940:certificate/faf8b30d-4afb-4f74-ab06-6199f620a41a
 spec:
   ingressClassName: alb
   rules:
-    - http: 
+    - host: www.hussien.store
+      http:
         paths:
           - path: /auth
             pathType: Prefix
