@@ -28,6 +28,8 @@ on:
         required: true
       AWS_ROLE_ARN:
         required: true
+      GITOPS_TOKEN:
+        required: true
 
 permissions:
   id-token: write
@@ -105,3 +107,22 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           docker push ${{ steps.login-ecr.outputs.registry }}/autodeploy/${{ inputs.image_repo }}:${{ github.sha }}
+      - name: Checkout GitOps repo
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/checkout@v4
+        with:
+          repository: 7ussen2del/GitOps-Deploy
+          token: ${{ secrets.GITOPS_TOKEN }}
+          path: gitops
+
+      - name: Update image tag
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        working-directory: gitops/k8s
+        run: |
+          kustomize edit set image ${{ steps.login-ecr.outputs.registry }}/autodeploy/${{ inputs.image_repo }}:${{ github.sha }}
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --quiet && exit 0
+          git commit -am "deploy ${{ inputs.service_name }} ${{ github.sha }}"
+          git pull --rebase
+          git push
