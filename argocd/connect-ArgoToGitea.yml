@@ -7,6 +7,6 @@ metadata:
     argocd.argoproj.io/secret-type: repository
 stringData:
   type: git
-  url: http://gitea-http.gitea.svc.cluster.local:3000/gitea_admin/gitops.git
-  username: gitea_admin
+  url: http://gitea-http.gitea.svc.cluster.local:3000/admin/gitops.git
+  username: admin
   password: "${GTOKEN}"
