@@ -5,6 +5,11 @@ metadata:
   namespace: app
 spec:
   replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
   selector:
     matchLabels:
       app: deployment-service
@@ -23,22 +28,42 @@ spec:
           envFrom:
             - secretRef:
                 name: deployment-secrets
+          env:
+            - name: JWT_PUBLIC_KEY_PATH
+              value: /etc/jwt/public.pem
+            - name: ALLOWED_HOSTS
+              value: "localhost,deployment-service,deployment-service.app.svc.cluster.local"
+            - name: DEBUG
+              value: "False"
+          volumeMounts:
+            - name: jwt-keys
+              mountPath: /etc/jwt
+              readOnly: true
           resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "500m"
-              memory: "512Mi"
+            requests: { cpu: "100m", memory: "128Mi" }
+            limits: { cpu: "500m", memory: "512Mi" }
           readinessProbe:
             httpGet:
               path: /health
               port: 8000
+              httpHeaders:
+                - name: Host
+                  value: localhost
             initialDelaySeconds: 10
             periodSeconds: 10
           livenessProbe:
             httpGet:
               path: /health
               port: 8000
+              httpHeaders:
+                - name: Host
+                  value: localhost
             initialDelaySeconds: 20
             periodSeconds: 20
+      volumes:
+        - name: jwt-keys
+          secret:
+            secretName: deployment-secrets
+            items:
+              - key: public.pem
+                path: public.pem

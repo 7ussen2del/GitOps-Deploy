@@ -5,6 +5,11 @@ metadata:
   namespace: app
 spec:
   replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
   selector:
     matchLabels:
       app: application-service
@@ -23,22 +28,32 @@ spec:
           envFrom:
             - secretRef:
                 name: application-secrets
+          env:
+            - name: JWT_PUBLIC_KEY_FILE
+              value: /etc/jwt/public.pem
+            - name: JWT_ISSUER
+              value: auth-service
+            - name: JWT_AUDIENCE
+              value: infraops
+          volumeMounts:
+            - name: jwt-keys
+              mountPath: /etc/jwt
+              readOnly: true
           resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "500m"
-              memory: "512Mi"
+            requests: { cpu: "100m", memory: "128Mi" }
+            limits: { cpu: "500m", memory: "512Mi" }
           readinessProbe:
-            httpGet:
-              path: /health/ready/
-              port: 3000
+            httpGet: { path: /health/ready/, port: 3000 }
             initialDelaySeconds: 10
             periodSeconds: 10
           livenessProbe:
-            httpGet:
-              path: /health/live/
-              port: 3000
+            httpGet: { path: /health/live/, port: 3000 }
             initialDelaySeconds: 20
             periodSeconds: 20
+      volumes:
+        - name: jwt-keys
+          secret:
+            secretName: application-secrets
+            items:
+              - key: public.pem
+                path: public.pem

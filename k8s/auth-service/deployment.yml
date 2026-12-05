@@ -17,12 +17,25 @@ spec:
         workload: devyopsy
       containers:
         - name: auth-service
-          image: 376432388940.dkr.ecr.us-east-1.amazonaws.com/autodeploy/auth-service/auth-service:latest
+          image: 376432388940.dkr.ecr.us-east-1.amazonaws.com/autodeploy/auth-service:fef742cce5787cb91d37baf828d39d5163ba9826
           ports:
             - containerPort: 8001
           envFrom:
             - secretRef:
                 name: auth-secrets
+          env:
+            - name: JWT_PRIVATE_KEY_PATH
+              value: /etc/jwt/private.pem
+            - name: JWT_PUBLIC_KEY_PATH
+              value: /etc/jwt/public.pem
+            - name: ALLOWED_HOSTS
+              value: "localhost,deployment-service,deployment-service.app.svc.cluster.local"
+            - name: DEBUG
+              value: "False"
+          volumeMounts:
+            - name: jwt-keys
+              mountPath: /etc/jwt
+              readOnly: true
           resources:
             requests:
               cpu: "100m"
@@ -34,11 +47,26 @@ spec:
             httpGet:
               path: /health
               port: 8001
+              httpHeaders:
+                - name: Host
+                  value: localhost
             initialDelaySeconds: 10
             periodSeconds: 10
           livenessProbe:
             httpGet:
               path: /health
               port: 8001
+              httpHeaders:
+                - name: Host
+                  value: localhost
             initialDelaySeconds: 20
             periodSeconds: 20
+      volumes:
+        - name: jwt-keys
+          secret:
+            secretName: auth-secrets
+            items:
+              - key: private.pem
+                path: private.pem
+              - key: public.pem
+                path: public.pem

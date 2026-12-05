@@ -17,7 +17,7 @@ spec:
         workload: devyopsy
       containers:
         - name: frontend
-          image: 376432388940.dkr.ecr.us-east-1.amazonaws.com/autodeploy/frontend/frontend:latest
+          image: 376432388940.dkr.ecr.us-east-1.amazonaws.com/autodeploy/frontend:latest
           ports:
             - containerPort: 80
           resources:
