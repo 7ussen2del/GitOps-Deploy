@@ -4,7 +4,7 @@ metadata:
   name: build-service
   namespace: app
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: build-service
@@ -13,11 +13,18 @@ spec:
       labels:
         app: build-service
     spec:
+      nodeSelector:
+        workload: build
+      tolerations:
+        - key: "dedicated"
+          operator: "Equal"
+          value: "build"
+          effect: "NoSchedule"
       containers:
         - name: build-service
-          image: 376432388940.dkr.ecr.us-east-1.amazonaws.com/autodeploy/build-service/build-service:latest
+          image: 376432388940.dkr.ecr.us-east-1.amazonaws.com/autodeploy/build-service:latest
           ports:
-            - containerPort: 8002
+            - containerPort: 8000
           envFrom:
             - secretRef:
                 name: build-secrets
@@ -31,12 +38,12 @@ spec:
           readinessProbe:
             httpGet:
               path: /health
-              port: 8002
+              port: 8000
             initialDelaySeconds: 10
             periodSeconds: 10
           livenessProbe:
             httpGet:
               path: /health
-              port: 8002
+              port: 8000
             initialDelaySeconds: 20
             periodSeconds: 20

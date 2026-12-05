@@ -4,7 +4,7 @@ metadata:
   name: application-service
   namespace: app
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: application-service
@@ -13,6 +13,8 @@ spec:
       labels:
         app: application-service
     spec:
+      nodeSelector:
+        workload: devyopsy
       containers:
         - name: application-service
           image: 376432388940.dkr.ecr.us-east-1.amazonaws.com/autodeploy/application-service:latest

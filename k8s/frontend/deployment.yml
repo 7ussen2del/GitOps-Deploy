@@ -4,7 +4,7 @@ metadata:
   name: frontend
   namespace: app
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: frontend
@@ -13,6 +13,8 @@ spec:
       labels:
         app: frontend
     spec:
+      nodeSelector:
+        workload: devyopsy
       containers:
         - name: frontend
           image: 376432388940.dkr.ecr.us-east-1.amazonaws.com/autodeploy/frontend/frontend:latest
