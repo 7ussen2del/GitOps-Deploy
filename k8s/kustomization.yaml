@@ -1,0 +1,57 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - shared/storageclass.yml
+  - shared/cluster-secret-store.yml
+  - database/auth-db.yml
+  - database/application-db.yml
+  - database/build-db.yml
+  - database/deploy-db.yml
+  - auth-service/external-secret.yml
+  - auth-service/deployment.yml
+  - auth-service/service.yml
+  - auth-service/hpa.yml
+  - application-service/external-secret.yml
+  - application-service/deployment.yml
+  - application-service/service.yml
+  - application-service/hpa.yml
+  - build-service/external-secret.yml
+  - build-service/deployment.yml
+  - build-service/service.yml
+  - build-service/hpa.yml
+  - build-service/worker.yml
+  - deployment-service/external-secret.yml
+  - deployment-service/deployment.yml
+  - deployment-service/service.yml
+  - deployment-service/hpa.yml
+  - deployment-service/worker.yml
+  - redis.yml
+  - frontend/deployment.yml
+  - frontend/service.yml
+  - frontend/hpa.yml
+  - shared/ingress.yml
+
+# Non-secret settings. Fill in the empty values.
+configMapGenerator:
+  - name: platform-config
+    namespace: app
+    literals:
+      - GITEA_URL=http://gitea-http.gitea.svc.cluster.local:3000
+      - GITEA_OWNER=admin
+      - GITEA_REPOSITORY=gitops
+      - GITOPS_BRANCH=main
+      - BUILD_CALLBACK_BASE_URL=
+      - DOCKERHUB_NAMESPACE=
+      - PLATFORM_NAME=
+
+# Image tags = git commit SHA pushed to ECR. CD updates these lines.
+images:
+  - name: 376432388940.dkr.ecr.us-east-1.amazonaws.com/autodeploy/auth-service
+    newTag: fef742cce5787cb91d37baf828d39d5163ba9826
+  - name: 376432388940.dkr.ecr.us-east-1.amazonaws.com/autodeploy/application-service
+    newTag: ecbefd07202428e27acfbee5a387dfdf1228dbad
+  - name: 376432388940.dkr.ecr.us-east-1.amazonaws.com/autodeploy/build-service
+    newTag: 944af3eacc3ba96e8cf20d8312933dc7fb51c49d
+  - name: 376432388940.dkr.ecr.us-east-1.amazonaws.com/autodeploy/deploy-service
+    newTag: c61a493e9b8ce69459be96947306f6095dfec6b5
