@@ -105,4 +105,3 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           docker push ${{ steps.login-ecr.outputs.registry }}/autodeploy/${{ inputs.image_repo }}:${{ github.sha }}
-          docker push ${{ steps.login-ecr.outputs.registry }}/autodeploy/${{ inputs.image_repo }}:latest
