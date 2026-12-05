@@ -38,7 +38,7 @@ spec:
             - name: DEBUG
               value: "False"
             - name: ALLOWED_HOSTS
-              value: "localhost,deployment-service,deployment-service.app.svc.cluster.local"
+              value: "localhost,deployment-service,deployment-service.app.svc.cluster.local,www.hussien.store"
             - name: POSTGRES_DB
               value: "deploy"
             - name: POSTGRES_USER
