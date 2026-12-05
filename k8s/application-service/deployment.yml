@@ -4,7 +4,6 @@ metadata:
   name: application-service
   namespace: app
 spec:
-  replicas: 1
   strategy:
     type: RollingUpdate
     rollingUpdate:
