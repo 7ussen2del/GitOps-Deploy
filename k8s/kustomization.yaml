@@ -55,3 +55,5 @@ images:
   newTag: 944af3eacc3ba96e8cf20d8312933dc7fb51c49d
 - name: 376432388940.dkr.ecr.us-east-1.amazonaws.com/autodeploy/deploy-service
   newTag: c61a493e9b8ce69459be96947306f6095dfec6b5
+- name: 376432388940.dkr.ecr.us-east-1.amazonaws.com/autodeploy/frontend
+  newTag: 90c1c50e1b03f8be930b5160a67b138898827716
