@@ -39,9 +39,9 @@ configMapGenerator:
   - GITEA_OWNER=admin
   - GITEA_REPOSITORY=gitops
   - GITOPS_BRANCH=main
-  - BUILD_CALLBACK_BASE_URL=
-  - DOCKERHUB_NAMESPACE=
-  - PLATFORM_NAME=
+  - BUILD_CALLBACK_BASE_URL=http://build-service.app.svc.cluster.local
+  - DOCKERHUB_NAMESPACE=hessen2del
+  - PLATFORM_NAME=devyopsy
   name: platform-config
   namespace: app
 
