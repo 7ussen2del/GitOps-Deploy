@@ -48,7 +48,7 @@ configMapGenerator:
 # Image tags = git commit SHA pushed to ECR. CD updates these lines.
 images:
 - name: 376432388940.dkr.ecr.us-east-1.amazonaws.com/autodeploy/application-service
-  newTag: 8f0031b9b30c6c4b86b5006f8ed08efd3960a17f
+  newTag: 1dded91eb621c6cf02bef45129a86e4dbec149f7
 - name: 376432388940.dkr.ecr.us-east-1.amazonaws.com/autodeploy/auth-service
   newTag: 8d65b603bab4ad74bfe2fd1c7fd7f1f5bfb29e67
 - name: 376432388940.dkr.ecr.us-east-1.amazonaws.com/autodeploy/build-service
