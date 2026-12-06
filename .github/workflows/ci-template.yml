@@ -94,7 +94,7 @@ jobs:
           cache-to: type=gha,mode=max
       # Trivy Scan
       - name: Trivy Scan
-        uses: aquasecurity/trivy-action@master
+        uses: aquasecurity/trivy-action@0.28.0
         with:
           image-ref: ${{ steps.login-ecr.outputs.registry }}/autodeploy/${{ inputs.image_repo }}:${{ github.sha }}
           format: 'table'
@@ -105,9 +105,10 @@ jobs:
 
       # Push Docker Image
       - name: Push Docker Image
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
           docker push ${{ steps.login-ecr.outputs.registry }}/autodeploy/${{ inputs.image_repo }}:${{ github.sha }}
+          
       - name: Checkout GitOps repo
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/checkout@v4
