@@ -31,29 +31,17 @@ spec:
           envFrom:
             - configMapRef:
                 name: platform-config
+            - configMapRef:
+                name: deployment-config
           env:
             - name: SECRET_KEY
               valueFrom:
                 secretKeyRef: { name: deployment-secrets, key: SECRET_KEY }
-            - name: DEBUG
-              value: "False"
             - name: ALLOWED_HOSTS
               value: "localhost,deployment-service,deployment-service.app.svc.cluster.local,www.hussien.store"
-            - name: POSTGRES_DB
-              value: "deploy"
-            - name: POSTGRES_USER
-              value: "deploy"
             - name: POSTGRES_PASSWORD
               valueFrom:
                 secretKeyRef: { name: deployment-secrets, key: DB_PASSWORD }
-            - name: DB_HOST
-              value: "deploy-db"
-            - name: DB_PORT
-              value: "5432"
-            - name: CELERY_BROKER_URL
-              value: "redis://redis:6379/0"
-            - name: APP_SERVICE_URL
-              value: "http://application-service"
             - name: APP_SERVICE_TOKEN
               valueFrom:
                 secretKeyRef: { name: deployment-secrets, key: APP_SERVICE_TOKEN }

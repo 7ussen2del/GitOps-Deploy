@@ -44,6 +44,22 @@ configMapGenerator:
   - PLATFORM_NAME=devyopsy
   name: platform-config
   namespace: app
+- literals:
+  - DEBUG=False
+  - POSTGRES_DB=deploy
+  - POSTGRES_USER=deploy
+  - DB_HOST=deploy-db
+  - DB_PORT=5432
+  - CELERY_BROKER_URL=redis://redis:6379/0
+  - APP_SERVICE_URL=http://application-service
+  name: deployment-config
+  namespace: app
+- literals:
+  - CELERY_BROKER_URL=redis://redis:6379/0
+  - DEPLOYMENT_QUEUE=deployment
+  - APP_SERVICE_URL=http://application-service
+  name: build-config
+  namespace: app
 
 # Image tags = git commit SHA pushed to ECR. CD updates these lines.
 images:
