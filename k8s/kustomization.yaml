@@ -36,8 +36,8 @@ resources:
 - gateway/gw.yaml
 - gateway/httproute.yml
 - gateway/tgc.yaml
-- gateway/argo-route.yaml
-- gateway/jenk-route.yaml
+- gateway/argo-route.yml
+- gateway/jenk-route.yml
 
 # Non-secret settings. Fill in the empty values.
 configMapGenerator:
