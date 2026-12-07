@@ -35,6 +35,7 @@ resources:
 - shared/lb-conf.yml
 - shared/gw.yaml
 - shared/httproute.yml
+- shared/tgc.yaml
 
 # Non-secret settings. Fill in the empty values.
 configMapGenerator:
