@@ -31,11 +31,12 @@ resources:
 - frontend/service.yml
 - frontend/hpa.yml
 - shared/ingress.yml
-- shared/gwclass.yml
-- shared/lb-conf.yml
-- shared/gw.yaml
-- shared/httproute.yml
-- shared/tgc.yaml
+- gateway/gwclass.yml
+- gateway/lb-conf.yml
+- gateway/gw.yaml
+- gateway/httproute.yml
+- gateway/tgc.yaml
+- gateway/argo-route.yaml
 
 # Non-secret settings. Fill in the empty values.
 configMapGenerator:
