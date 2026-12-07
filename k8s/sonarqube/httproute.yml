@@ -22,7 +22,7 @@ spec:
       namespace: app
       sectionName: https
   hostnames:
-    - www.hussien.store
+    - devyopsy.hussien.store
   rules:
     - matches:
         - path:
