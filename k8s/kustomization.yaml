@@ -38,6 +38,8 @@ resources:
 - gateway/tgc.yaml
 - gateway/argo-route.yml
 - gateway/jenk-route.yml
+- gateway/grafana-route.yml
+- gateway/prometheus-route.yml
 - sonarqube/httproute.yml
 - sonarqube/postgersql.yml
 - sonarqube/postgresql-secret.yml
