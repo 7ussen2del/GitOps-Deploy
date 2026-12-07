@@ -110,6 +110,23 @@ configMapGenerator:
   name: alertmanager-config
   namespace: monitoring
 
+- files:
+  - prometheus.yml=monitoring/grafana/provisioning/datasources/prometheus.yml
+  name: grafana-datasource
+  namespace: monitoring
+
+- files:
+  - provider.yml=monitoring/grafana/provisioning/dashboards/provider.yml
+  name: grafana-dashboard-provider
+  namespace: monitoring
+
+- files:
+  - kubernetes-overview.json=monitoring/grafana/dashboards/kubernetes-overview.json
+  - node-health.json=monitoring/grafana/dashboards/node-health.json
+  - data-services.json=monitoring/grafana/dashboards/data-services.json
+  name: grafana-dashboards
+  namespace: monitoring
+
 # Image tags = git commit SHA pushed to ECR. CD updates these lines.
 images:
 - name: 376432388940.dkr.ecr.us-east-1.amazonaws.com/autodeploy/application-service
