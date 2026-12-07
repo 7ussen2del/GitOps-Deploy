@@ -57,22 +57,6 @@ spec:
           resources:
             requests: { cpu: 100m, memory: 384Mi }
             limits: { cpu: 500m, memory: 512Mi }
-          readinessProbe:
-            httpGet:
-              path: /health
-              port: 8000
-              httpHeaders:
-                - { name: Host, value: localhost }
-            initialDelaySeconds: 15
-            periodSeconds: 10
-          livenessProbe:
-            httpGet:
-              path: /health
-              port: 8000
-              httpHeaders:
-                - { name: Host, value: localhost }
-            initialDelaySeconds: 40
-            periodSeconds: 10
       volumes:
         - name: jwt-keys
           secret:

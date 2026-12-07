@@ -1,0 +1,11 @@
+apiVersion: gateway.k8s.aws/v1beta1
+kind: LoadBalancerConfiguration
+metadata:
+  name: devyopsy-lb-config
+  namespace: app
+spec:
+  scheme: internet-facing
+
+  listenerConfigurations:
+    - protocolPort: HTTPS:443
+      defaultCertificate: arn:aws:acm:us-east-1:376432388940:certificate/faf8b30d-4afb-4f74-ab06-6199f620a41a

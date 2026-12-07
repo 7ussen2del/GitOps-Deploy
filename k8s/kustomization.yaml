@@ -44,16 +44,31 @@ configMapGenerator:
   - PLATFORM_NAME=devyopsy
   name: platform-config
   namespace: app
+
 - literals:
+  - ENV=local
   - DEBUG=False
-  - POSTGRES_DB=deploy
+  - ALLOWED_HOSTS=*
+  - POSTGRES_DB=deploy_service
   - POSTGRES_USER=deploy
   - DB_HOST=deploy-db
   - DB_PORT=5432
-  - CELERY_BROKER_URL=redis://redis:6379/0
+  - JWT_PUBLIC_KEY_PATH=/etc/jwt/public.pem
+  - JWT_ISSUER=auth-service
+  - JWT_AUDIENCE=infraops
+  - GITEA_URL=http://gitea-http.gitea.svc.cluster.local:3000
+  - GITEA_OWNER=devyopsy
+  - GITEA_REPOSITORY=gitops
+  - GITOPS_BRANCH=main
+  - GITOPS_BASE_DOMAIN=hussien.store
   - APP_SERVICE_URL=http://application-service
+  - DEFAULT_ENVIRONMENT=dev
+  - CELERY_BROKER_URL=redis://redis:6379/0
+  - GATEWAY_NAME=devyopsy-gateway
+  - GATEWAY_NAMESPACE=app
   name: deployment-config
   namespace: app
+
 - literals:
   - CELERY_BROKER_URL=redis://redis:6379/0
   - DEPLOYMENT_QUEUE=deployment
