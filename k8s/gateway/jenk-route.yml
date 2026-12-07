@@ -9,7 +9,7 @@ spec:
       namespace: app
       sectionName: https
   hostnames:
-    - wwww.jenkins.hussien.store
+    - jenkins.hussien.store
   rules:
     - matches:
         - path: {type: PathPrefix, value: /}
