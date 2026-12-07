@@ -9,7 +9,7 @@ spec:
       namespace: app
       sectionName: https
   hostnames:
-    - k8s-app-devyopsy-fd1cb1adfa-1670568668.us-east-1.elb.amazonaws.com
+    - argocd.hussien.store
   rules:
     - matches:
         - path: {type: PathPrefix, value: /}
