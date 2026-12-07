@@ -45,6 +45,8 @@ resources:
 - sonarqube/sonarqube.yaml
 
 # Non-secret settings. Fill in the empty values.
+
+
 configMapGenerator:
 - literals:
   - GITEA_URL=http://gitea-http.gitea.svc.cluster.local:3000
@@ -56,7 +58,6 @@ configMapGenerator:
   - PLATFORM_NAME=devyopsy
   name: platform-config
   namespace: app
-
 - literals:
   - ENV=local
   - DEBUG=False
@@ -80,7 +81,6 @@ configMapGenerator:
   - GATEWAY_NAMESPACE=app
   name: deployment-config
   namespace: app
-
 - literals:
   - CELERY_BROKER_URL=redis://redis:6379/0
   - DEPLOYMENT_QUEUE=deployment
@@ -99,4 +99,4 @@ images:
 - name: 376432388940.dkr.ecr.us-east-1.amazonaws.com/autodeploy/deploy-service
   newTag: cf92b5f88fd64e8d18ab2f51f7f18d33fcc02351
 - name: 376432388940.dkr.ecr.us-east-1.amazonaws.com/autodeploy/frontend
-  newTag: d6293fbb4388a88c38882f311546e7cb9ac53fcd
+  newTag: afd402fac600ab5ea7344178674c397ad678091e
