@@ -31,6 +31,10 @@ resources:
 - frontend/service.yml
 - frontend/hpa.yml
 - shared/ingress.yml
+- shared/gwclass.yml
+- shared/lb-conf.yml
+- shared/gw.yaml
+- shared/httproute.yml
 
 # Non-secret settings. Fill in the empty values.
 configMapGenerator:
