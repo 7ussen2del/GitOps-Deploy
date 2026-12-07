@@ -7,7 +7,7 @@ All services are internal ClusterIP services. Access the UIs through port-forwar
 
 - Prometheus: scrape and rule evaluation, 7-day retention, 20Gi EBS gp3 PVC
 - Alertmanager: Gmail SMTP notifications, 2Gi EBS gp3 PVC
-- Grafana: persistent settings, 5Gi EBS gp3 PVC; no dashboards are included
+- Grafana: persistent settings and Git-provisioned dashboards, 5Gi EBS gp3 PVC
 - Node Exporter: DaemonSet for host CPU, memory, filesystem and network metrics
 - kube-state-metrics: Kubernetes object state metrics
 - Kubelet and cAdvisor: scraped through the Kubernetes API proxy
@@ -18,7 +18,7 @@ The PostgreSQL exporters reuse the existing database passwords from AWS Secrets 
 
 ## AWS Secrets Manager
 
-Create or update the JSON secret autodeploy/prod/monitoring in us-east-1 with these properties:
+Create or update the JSON secret autodeploy/prod/monitor in us-east-1 with these properties:
 
 - GRAFANA_ADMIN_PASSWORD: Grafana admin password
 - GMAIL_APP_PASSWORD: Gmail App Password (not the normal Gmail account password)
@@ -72,5 +72,5 @@ Django/Flask/Node.js applications still need actual instrumentation and a metric
 
 - The stack uses the existing app-gp3 StorageClass. It must exist before the PVCs are provisioned.
 - Prometheus and Grafana are not exposed through the Gateway or public ALB.
-- Grafana's Prometheus data source is added manually through the UI. No dashboards are included.
+- Grafana's Prometheus data source and dashboards are provisioned automatically from Git.
 - SonarQube's PostgreSQL database is not included in the exporters yet because its current credential Secret is managed separately and is not represented by the platform's AWS Secrets Manager ExternalSecret mappings.

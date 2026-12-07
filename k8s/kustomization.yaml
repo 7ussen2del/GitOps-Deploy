@@ -38,6 +38,8 @@ resources:
 - gateway/tgc.yaml
 - gateway/argo-route.yml
 - gateway/jenk-route.yml
+- gateway/grafana-route.yml
+- gateway/prometheus-route.yml
 - sonarqube/httproute.yml
 - sonarqube/postgersql.yml
 - sonarqube/postgresql-secret.yml
@@ -108,6 +110,23 @@ configMapGenerator:
 - files:
   - alertmanager.yml=monitoring/alertmanager/alertmanager.yml
   name: alertmanager-config
+  namespace: monitoring
+
+- files:
+  - prometheus.yml=monitoring/grafana/provisioning/datasources/prometheus.yml
+  name: grafana-datasource
+  namespace: monitoring
+
+- files:
+  - provider.yml=monitoring/grafana/provisioning/dashboards/provider.yml
+  name: grafana-dashboard-provider
+  namespace: monitoring
+
+- files:
+  - kubernetes-overview.json=monitoring/grafana/dashboards/kubernetes-overview.json
+  - node-health.json=monitoring/grafana/dashboards/node-health.json
+  - data-services.json=monitoring/grafana/dashboards/data-services.json
+  name: grafana-dashboards
   namespace: monitoring
 
 # Image tags = git commit SHA pushed to ECR. CD updates these lines.
