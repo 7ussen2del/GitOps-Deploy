@@ -39,7 +39,6 @@ resources:
 - gateway/argo-route.yml
 - gateway/jenk-route.yml
 - sonarqube/httproute.yml
-- sonarqube/ingress.yml
 - sonarqube/postgersql.yml
 - sonarqube/postgresql-secret.yml
 - sonarqube/sonarqube-storageclass.yml
