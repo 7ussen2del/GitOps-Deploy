@@ -239,6 +239,17 @@
           "legendFormat": "{{database}} / {{datname}} rollbacks",
           "interval": "",
           "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (database,datname) (rate(pg_stat_database_deadlocks{datname!~\"template.*\"}[5m]))",
+          "legendFormat": "{{database}} / {{datname}} deadlocks",
+          "interval": "",
+          "format": "time_series"
         }
       ],
       "fieldConfig": {
