@@ -54,9 +54,9 @@ resources:
 - monitoring/grafana/external-secret.yml
 - monitoring/kube-state-metrics.yml
 - monitoring/node-exporter.yml
-- monitoring/postgres-exporters.yml
-- monitoring/postgres-exporter-secrets.yml
 - monitoring/redis-exporter.yml
+# - monitoring/postgres-exporters.yml
+# - monitoring/postgres-exporter-secrets.yml
 
 configMapGenerator:
 - literals:
