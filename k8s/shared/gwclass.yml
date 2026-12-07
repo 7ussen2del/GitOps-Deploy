@@ -3,4 +3,4 @@ kind: GatewayClass
 metadata:
   name: aws-alb
 spec:
-  controllerName: gateway.k8s.aws/alb
+  controllerName: gateway.envoyproxy.io/gatewayclass-controller
