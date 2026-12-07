@@ -165,7 +165,7 @@
     },
     {
       "id": 4,
-      "title": "Network Receive / Transmit",
+      "title": "Network Receive / Transmit Throughput",
       "type": "timeseries",
       "gridPos": {
         "x": 12,
@@ -186,6 +186,17 @@
           },
           "expr": "rate(node_network_receive_bytes_total{device!~\"lo|veth.*|cali.*\"}[5m])",
           "legendFormat": "{{node}} / {{device}} RX",
+          "interval": "",
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "rate(node_network_transmit_bytes_total{device!~\"lo|veth.*|cali.*\"}[5m])",
+          "legendFormat": "{{node}} / {{device}} TX",
           "interval": "",
           "format": "time_series"
         }
@@ -280,6 +291,17 @@
           },
           "expr": "rate(node_disk_read_bytes_total[5m])",
           "legendFormat": "{{node}} / {{device}} read",
+          "interval": "",
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "rate(node_disk_written_bytes_total[5m])",
+          "legendFormat": "{{node}} / {{device}} write",
           "interval": "",
           "format": "time_series"
         }
