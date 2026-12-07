@@ -9,7 +9,7 @@ spec:
       namespace: app
       sectionName: https
   hostnames:
-    - argocd.hussien.store
+    - www.argocd.hussien.store
   rules:
     - matches:
         - path: {type: PathPrefix, value: /}
