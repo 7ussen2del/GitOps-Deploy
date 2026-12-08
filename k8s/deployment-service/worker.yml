@@ -31,6 +31,8 @@ spec:
           envFrom:
             - configMapRef:
                 name: platform-config
+            - configMapRef:
+                name: deployment-config
           env:
             - name: SECRET_KEY
               valueFrom:
