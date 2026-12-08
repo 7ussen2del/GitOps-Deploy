@@ -40,6 +40,7 @@ resources:
 - gateway/jenk-route.yml
 - gateway/grafana-route.yml
 - gateway/prometheus-route.yml
+- gateway/gitea-route.yml
 - sonarqube/httproute.yml
 - sonarqube/postgersql.yml
 - sonarqube/postgresql-secret.yml
