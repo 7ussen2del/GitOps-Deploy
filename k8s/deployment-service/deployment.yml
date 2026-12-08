@@ -38,7 +38,7 @@ spec:
               valueFrom:
                 secretKeyRef: { name: deployment-secrets, key: SECRET_KEY }
             - name: ALLOWED_HOSTS
-              value: "localhost,deployment-service,deployment-service.app.svc.cluster.local,www.hussien.store"
+              value: "localhost,deployment-service,deployment-service.app.svc.cluster.local,devyopsy.hussien.store"
             - name: POSTGRES_PASSWORD
               valueFrom:
                 secretKeyRef: { name: deployment-secrets, key: DB_PASSWORD }
