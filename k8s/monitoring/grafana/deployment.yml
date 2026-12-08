@@ -13,6 +13,12 @@ spec:
       labels:
         app: grafana
     spec:
+      securityContext:
+        runAsUser: 472
+        runAsGroup: 472
+        fsGroup: 472
+        fsGroupChangePolicy: OnRootMismatch
+
       containers:
         - name: grafana
           image: grafana/grafana:12.1.1

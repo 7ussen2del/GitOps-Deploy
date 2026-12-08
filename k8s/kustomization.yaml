@@ -54,9 +54,9 @@ resources:
 - monitoring/grafana/external-secret.yml
 - monitoring/kube-state-metrics.yml
 - monitoring/node-exporter.yml
-- monitoring/postgres-exporters.yml
-- monitoring/postgres-exporter-secrets.yml
 - monitoring/redis-exporter.yml
+# - monitoring/postgres-exporters.yml
+# - monitoring/postgres-exporter-secrets.yml
 
 configMapGenerator:
 - literals:
@@ -69,7 +69,6 @@ configMapGenerator:
   - PLATFORM_NAME=devyopsy
   name: platform-config
   namespace: app
-
 - literals:
   - ENV=local
   - DEBUG=False
@@ -93,7 +92,6 @@ configMapGenerator:
   - GATEWAY_NAMESPACE=app
   name: deployment-config
   namespace: app
-
 - literals:
   - CELERY_BROKER_URL=redis://redis:6379/0
   - DEPLOYMENT_QUEUE=deployment
@@ -136,8 +134,8 @@ images:
 - name: 376432388940.dkr.ecr.us-east-1.amazonaws.com/autodeploy/auth-service
   newTag: 8d65b603bab4ad74bfe2fd1c7fd7f1f5bfb29e67
 - name: 376432388940.dkr.ecr.us-east-1.amazonaws.com/autodeploy/build-service
-  newTag: 7eb73d4babd427c372c7231938f86d828719a2f7
+  newTag: 038a04ff829de6d98b8860df03f6ff94fbd20b84
 - name: 376432388940.dkr.ecr.us-east-1.amazonaws.com/autodeploy/deploy-service
   newTag: cf92b5f88fd64e8d18ab2f51f7f18d33fcc02351
 - name: 376432388940.dkr.ecr.us-east-1.amazonaws.com/autodeploy/frontend
-  newTag: d6293fbb4388a88c38882f311546e7cb9ac53fcd
+  newTag: afd402fac600ab5ea7344178674c397ad678091e
