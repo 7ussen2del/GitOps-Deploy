@@ -73,7 +73,7 @@ configMapGenerator:
   - ENV=local
   - DEBUG=False
   - ALLOWED_HOSTS=*
-  - POSTGRES_DB=deploy_service
+  - POSTGRES_DB=deploy
   - POSTGRES_USER=deploy
   - DB_HOST=deploy-db
   - DB_PORT=5432
