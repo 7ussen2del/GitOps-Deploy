@@ -81,7 +81,7 @@ configMapGenerator:
   - JWT_ISSUER=auth-service
   - JWT_AUDIENCE=infraops
   - GITEA_URL=http://gitea-http.gitea.svc.cluster.local:3000
-  - GITEA_OWNER=devyopsy
+  - GITEA_OWNER=admin
   - GITEA_REPOSITORY=gitops
   - GITOPS_BRANCH=main
   - GITOPS_BASE_DOMAIN=hussien.store
