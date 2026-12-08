@@ -58,6 +58,11 @@ resources:
 # - monitoring/postgres-exporters.yml
 # - monitoring/postgres-exporter-secrets.yml
 
+
+
+
+
+
 configMapGenerator:
 - literals:
   - GITEA_URL=http://gitea-http.gitea.svc.cluster.local:3000
@@ -98,28 +103,23 @@ configMapGenerator:
   - APP_SERVICE_URL=http://application-service
   name: build-config
   namespace: app
-
 - files:
   - prometheus.yml=monitoring/prometheus/prometheus.yml
   - alerts.yml=monitoring/prometheus/alerts.yml
   name: prometheus-config
   namespace: monitoring
-
 - files:
   - alertmanager.yml=monitoring/alertmanager/alertmanager.yml
   name: alertmanager-config
   namespace: monitoring
-
 - files:
   - prometheus.yml=monitoring/grafana/provisioning/datasources/prometheus.yml
   name: grafana-datasource
   namespace: monitoring
-
 - files:
   - provider.yml=monitoring/grafana/provisioning/dashboards/provider.yml
   name: grafana-dashboard-provider
   namespace: monitoring
-
 - files:
   - kubernetes-overview.json=monitoring/grafana/dashboards/kubernetes-overview.json
   - node-health.json=monitoring/grafana/dashboards/node-health.json
@@ -136,6 +136,6 @@ images:
 - name: 376432388940.dkr.ecr.us-east-1.amazonaws.com/autodeploy/build-service
   newTag: 038a04ff829de6d98b8860df03f6ff94fbd20b84
 - name: 376432388940.dkr.ecr.us-east-1.amazonaws.com/autodeploy/deploy-service
-  newTag: cf92b5f88fd64e8d18ab2f51f7f18d33fcc02351
+  newTag: 250dfb0b474b82d5ea477e4cc4a9ed5656002af4
 - name: 376432388940.dkr.ecr.us-east-1.amazonaws.com/autodeploy/frontend
   newTag: afd402fac600ab5ea7344178674c397ad678091e
