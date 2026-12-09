@@ -46,16 +46,16 @@ resources:
 - sonarqube/postgresql-secret.yml
 - sonarqube/sonarqube-storageclass.yml
 - sonarqube/sonarqube.yaml
-- monitoring/namespace.yml
-- monitoring/rbac.yml
-- monitoring/prometheus/deployment.yml
-- monitoring/alertmanager/deployment.yml
-- monitoring/alertmanager/external-secret.yml
-- monitoring/grafana/deployment.yml
-- monitoring/grafana/external-secret.yml
-- monitoring/kube-state-metrics.yml
-- monitoring/node-exporter.yml
-- monitoring/redis-exporter.yml
+# - monitoring/namespace.yml
+# - monitoring/rbac.yml
+# - monitoring/prometheus/deployment.yml
+# - monitoring/alertmanager/deployment.yml
+# - monitoring/alertmanager/external-secret.yml
+# - monitoring/grafana/deployment.yml
+# - monitoring/grafana/external-secret.yml
+# - monitoring/kube-state-metrics.yml
+# - monitoring/node-exporter.yml
+# - monitoring/redis-exporter.yml
 # - monitoring/postgres-exporters.yml
 # - monitoring/postgres-exporter-secrets.yml
 
